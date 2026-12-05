@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <title>YT Loader</title>
+  <style>
+    :root { color-scheme: dark; --bg:#090b10; --panel:#111722; --line:#263244; --muted:#94a3b8; --accent:#7c9cff; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:32px 18px; display:grid; place-items:center; background:radial-gradient(ellipse at 50% 0%,#17243b 0,transparent 55%),var(--bg); color:#f5f7fb; font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; }
+    main { width:min(900px,100%); }
+    header { margin-bottom:24px; }
+    .eyebrow { color:var(--accent); font-size:12px; font-weight:750; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { margin:7px 0 4px; font-size:clamp(32px,6vw,48px); letter-spacing:-.045em; }
+    header p,.hint { color:var(--muted); }
+    .panel { padding:20px; border:1px solid var(--line); border-radius:20px; background:color-mix(in srgb,var(--panel) 94%,transparent); box-shadow:0 24px 80px #0007; }
+    label { display:block; margin:0 0 8px; color:#dbe4f3; font-size:13px; font-weight:650; }
+    .urlrow { display:flex; gap:10px; }
+    input,select,button { min-height:48px; border:1px solid var(--line); border-radius:11px; font:inherit; }
+    input,select { width:100%; padding:0 13px; background:#0b111b; color:#f5f7fb; outline:none; }
+    input:focus,select:focus { border-color:var(--accent); }
+    button { padding:0 20px; border:0; background:var(--accent); color:#08101f; font-weight:800; cursor:pointer; white-space:nowrap; }
+    button:hover { filter:brightness(1.08); }
+    .settings { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; }
+    .player { overflow:hidden; margin-top:18px; border:1px solid var(--line); border-radius:15px; background:#000; aspect-ratio:16/9; }
+    .player iframe { display:block; width:100%; height:100%; border:0; }
+    .empty { height:100%; min-height:220px; display:grid; place-items:center; padding:24px; color:#8290a5; text-align:center; }
+    .hint { margin:12px 2px 0; font-size:12px; }
+    .error { min-height:20px; margin:10px 2px 0; color:#ff9a9a; font-size:13px; }
+    footer { margin-top:17px; color:#718096; font-size:12px; text-align:center; }
+    @media(max-width:560px) { .urlrow { flex-direction:column; } .settings { grid-template-columns:1fr; } button { width:100%; } .panel { padding:15px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Simple video player</div>
+      <h1>YT Loader</h1>
+      <p>Paste a YouTube link to watch it here.</p>
+    </header>
+    <section class="panel">
+      <label for="videoUrl">YouTube video link</label>
+      <div class="urlrow">
+        <input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url">
+        <button id="loadButton" type="button">Load video</button>
+      </div>
+      <div class="settings">
+        <div>
+          <label for="quality">Preferred quality</label>
+          <select id="quality">
+            <option value="auto">Auto (recommended)</option>
+            <option value="hd1080">1080p</option>
+            <option value="hd720">720p</option>
+            <option value="large">480p</option>
+            <option value="medium">360p</option>
+            <option value="small">240p</option>
+          </select>
+        </div>
+        <div>
+          <label for="startAt">Start at (optional)</label>
+          <input id="startAt" type="text" inputmode="numeric" placeholder="Example: 90 (seconds)">
+        </div>
+      </div>
+      <div id="error" class="error" role="status" aria-live="polite"></div>
+      <div id="player" class="player">
+        <div class="empty">Your video will appear here.</div>
+      </div>
+      <p class="hint">Only official YouTube embeds are used. Videos that block embedding won't play here. YouTube controls the actual playback resolution, so use the player's Settings → Quality menu to choose it; the preference above is a reminder, not a forced setting.</p>
+    </section>
+    <footer>No downloading, extraction, or restriction bypassing.</footer>
+  </main>
+  <script>
+    const urlInput = document.getElementById('videoUrl');
+    const qualityInput = document.getElementById('quality');
+    const startInput = document.getElementById('startAt');
+    const player = document.getElementById('player');
+    const error = document.getElementById('error');
+
+    function getVideoId(raw) {
+      let url;
+      try { url = new URL(raw.trim()); } catch { return null; }
+      const host = url.hostname.replace(/^www\./, '').toLowerCase();
+      if (host === 'youtu.be') return url.pathname.split('/').filter(Boolean)[0] || null;
+      if (!['youtube.com','m.youtube.com','music.youtube.com'].includes(host)) return null;
+      if (url.pathname === '/watch') return url.searchParams.get('v');
+      const parts = url.pathname.split('/').filter(Boolean);
+      if (['embed','shorts','live','v'].includes(parts[0])) return parts[1] || null;
+      return null;
+    }
+
+    function loadVideo() {
+      error.textContent = '';
+      const id = getVideoId(urlInput.value);
+      if (!id || !/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+        error.textContent = 'Enter a valid YouTube video, Shorts, or live link.';
+        return;
+      }
+      const start = Math.max(0, parseInt(startInput.value, 10) || 0);
+      const params = new URLSearchParams({ rel:'0', playsinline:'1', start:String(start) });
+      player.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?' + params.toString();
+      iframe.title = 'YouTube video player';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      player.appendChild(iframe);
+      // YouTube's current embed API does not guarantee a requested playback quality.
+      // The quality selector is intentionally not used to claim control over YouTube's player.
+      qualityInput.setAttribute('aria-label', 'Preferred quality: ' + qualityInput.options[qualityInput.selectedIndex].text);
+    }
+
+    document.getElementById('loadButton').addEventListener('click', loadVideo);
+    urlInput.addEventListener('keydown', event => { if (event.key === 'Enter') loadVideo(); });
+  </script>
+</body>
+</html>
