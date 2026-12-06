@@ -7,135 +7,97 @@
 <title>YTDLOADER</title>
 <style>
 :root{color-scheme:dark;--bg:#080d16;--panel:#121e30;--line:#30435e;--muted:#a8b6ca;--text:#f5f8ff;--blue:#91b0ff;--green:#9be2b5;--red:#ffaaa5}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:24px 15px calc(28px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,#1b3155 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{width:min(720px,100%);margin:auto}
-.brand{display:flex;align-items:center;gap:11px;margin:4px 0 20px}
-.mark{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--blue);color:#091326;font-weight:950;font-size:20px}
-.brand-name{font-size:14px;font-weight:900;letter-spacing:.16em}.brand-sub{font-size:12px;color:var(--muted)}
-h1{font-size:clamp(32px,8vw,47px);line-height:1.08;letter-spacing:-.045em;margin:0}
-.intro{color:var(--muted);margin:9px 0 22px}
-.card{padding:clamp(17px,4.5vw,24px);margin:15px 0;border:1px solid var(--line);border-radius:19px;background:rgba(18,30,48,.96);box-shadow:0 18px 55px #0004}
-.card.primary{border-color:#536fa1}
-.tag{color:var(--blue);font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
-h2{font-size:21px;letter-spacing:-.02em;margin:5px 0}
-.desc{font-size:14px;color:var(--muted);margin:5px 0 15px}
-label{display:block;font-size:13px;font-weight:750;margin:13px 0 7px;color:#e0e9f8}
-input,select{display:block;width:100%;min-width:0;min-height:52px;padding:0 13px;border:1px solid #3a506f;border-radius:12px;background:#0b1422;color:var(--text);font:inherit;font-size:16px;outline:none}
-input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #91b0ff22}
-input::placeholder{color:#788aa3}
-button,.linkbutton{display:flex;width:100%;min-height:52px;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px 15px;border:0;border-radius:12px;background:var(--blue);color:#091326;font:inherit;font-weight:900;text-align:center;text-decoration:none;cursor:pointer}
-button:disabled{opacity:.65;cursor:wait}
-.secondary{background:#1a2b47;color:#eaf0ff;border:1px solid #3a506f}
-.status{min-height:21px;margin:10px 1px 0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
-.status.good{color:var(--green)}.status.bad{color:var(--red)}
-.notice{margin-top:13px;padding:12px;border:1px solid #354a67;border-radius:12px;background:#0b1422;color:var(--muted);font-size:12px}
-.notice strong{color:#edf3ff}
-.player{aspect-ratio:16/9;width:100%;margin-top:14px;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#03070d}
-.player iframe{width:100%;height:100%;border:0;display:block}
-.empty{height:100%;min-height:175px;display:grid;place-items:center;padding:20px;text-align:center;color:#8596ad}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-footer{text-align:center;color:#75869d;font-size:12px;padding:12px 0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px 15px calc(28px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,#1b3155 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(760px,100%);margin:auto}.brand{display:flex;align-items:center;gap:11px;margin:4px 0 20px}.mark{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--blue);color:#091326;font-weight:950;font-size:20px}.brand-name{font-size:14px;font-weight:900;letter-spacing:.16em}.brand-sub{font-size:12px;color:var(--muted)}
+h1{font-size:clamp(32px,8vw,47px);line-height:1.08;letter-spacing:-.045em;margin:0}.intro{color:var(--muted);margin:9px 0 22px}.card{padding:clamp(17px,4.5vw,25px);margin:15px 0;border:1px solid var(--line);border-radius:19px;background:rgba(18,30,48,.96);box-shadow:0 18px 55px #0004}.tag{color:var(--blue);font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}h2{font-size:21px;letter-spacing:-.02em;margin:5px 0}.desc{font-size:14px;color:var(--muted);margin:5px 0 15px}
+label{display:block;font-size:13px;font-weight:750;margin:13px 0 7px;color:#e0e9f8}input,select{display:block;width:100%;min-width:0;min-height:52px;padding:0 13px;border:1px solid #3a506f;border-radius:12px;background:#0b1422;color:var(--text);font:inherit;font-size:16px;outline:none}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #91b0ff22}input::placeholder{color:#788aa3}
+button,.linkbutton{display:flex;width:100%;min-height:52px;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px 15px;border:0;border-radius:12px;background:var(--blue);color:#091326;font:inherit;font-weight:900;text-align:center;text-decoration:none;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#1a2b47;color:#eaf0ff;border:1px solid #3a506f}.status{min-height:21px;margin:10px 1px 0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}.status.good{color:var(--green)}.status.bad{color:var(--red)}
+.player{aspect-ratio:16/9;width:100%;margin-top:15px;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#03070d}.player video,.player iframe{width:100%;height:100%;border:0;display:block;background:#03070d}.empty{height:100%;min-height:175px;display:grid;place-items:center;padding:20px;text-align:center;color:#8596ad}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.notice{margin-top:13px;padding:12px;border:1px solid #354a67;border-radius:12px;background:#0b1422;color:var(--muted);font-size:12px}.notice strong{color:#edf3ff}footer{text-align:center;color:#75869d;font-size:12px;padding:12px 0}
 @media(max-width:540px){body{padding-top:18px}.grid{grid-template-columns:1fr}.card{border-radius:16px}}
 </style>
 </head>
 <body>
 <main>
-  <div class="brand"><div class="mark">YT</div><div><div class="brand-name">YTDLOADER</div><div class="brand-sub">Your video link hub</div></div></div>
-  <h1>Get your videos.</h1>
-  <p class="intro">Play YouTube links or download video files from sources that allow it. Designed for phones.</p>
-
-  <section class="card primary">
-    <div class="tag">01 · Direct video download</div>
-    <h2>Download a video file</h2>
-    <p class="desc">Paste a direct MP4, WebM, or other video-file URL that you own or are allowed to download.</p>
-    <label for="fileUrl">Video file URL</label>
-    <input id="fileUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com/video.mp4">
-    <div class="grid">
-      <div><label for="format">File type</label><select id="format"><option value="original">Keep original format</option><option value="mp4">MP4 (if source is MP4)</option><option value="webm">WebM (if source is WebM)</option></select></div>
-      <div><label for="filename">Save as (optional)</label><input id="filename" type="text" placeholder="my-video"></div>
-    </div>
-    <button id="downloadBtn" type="button">↓ &nbsp; Download video</button>
-    <div id="downloadStatus" class="status" role="status" aria-live="polite"></div>
-    <a id="openFallback" class="linkbutton secondary" href="#" target="_blank" rel="noopener" hidden>Open source video</a>
-    <div class="notice"><strong>Note:</strong> Some websites prevent third-party downloads in the browser. If that happens, this page will offer to open the source so you can use its own download option. On iPhone, check Safari Downloads or the Files app.</div>
-  </section>
-
-  <section class="card">
-    <div class="tag">02 · YouTube</div>
-    <h2>Play a YouTube video</h2>
-    <p class="desc">Paste a regular YouTube, Shorts, or live link to play it here.</p>
-    <label for="ytUrl">YouTube link</label>
-    <input id="ytUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://www.youtube.com/watch?v=...">
-    <div class="grid">
-      <div><label for="quality">Preferred quality</label><select id="quality"><option>Auto</option><option>1080p</option><option>720p</option><option>480p</option><option>360p</option><option>240p</option></select></div>
-      <div><label for="start">Start at (seconds)</label><input id="start" type="number" min="0" step="1" placeholder="Optional"></div>
-    </div>
-    <button id="playBtn" type="button" class="secondary">▶ &nbsp; Play YouTube video</button>
-    <div id="ytStatus" class="status" role="status" aria-live="polite"></div>
-    <div id="player" class="player"><div class="empty">Your YouTube video will appear here.</div></div>
-    <div class="notice"><strong>About YouTube downloads:</strong> This GitHub Pages site cannot retrieve or convert YouTube streams. For your own uploads, use <a href="https://studio.youtube.com/" target="_blank" rel="noopener" style="color:#b9ccff">YouTube Studio</a> → Content → menu beside the video → Download, when available. The quality selector here is a preference display; YouTube controls playback quality in its player settings.</div>
-  </section>
-  <footer>Only download videos you own or have permission to save. Respect the source site's terms.</footer>
+ <div class="brand"><div class="mark">YT</div><div><div class="brand-name">YTDLOADER</div><div class="brand-sub">Video player · Best-effort downloader</div></div></div>
+ <h1>One link. One player.</h1>
+ <p class="intro">Paste a video link from a supported site. YTDLOADER will try to play it here and download it when the source allows it.</p>
+ <section class="card">
+  <div class="tag">Video link</div><h2>Open a video</h2>
+  <p class="desc">Works best with direct MP4/WebM/MOV files, public HLS or DASH streams, and YouTube links. Other sites may allow embedding.</p>
+  <label for="videoUrl">Video or webpage URL</label>
+  <input id="videoUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://…">
+  <div class="grid">
+   <div><label for="filename">Download filename (optional)</label><input id="filename" type="text" placeholder="my-video.mp4"></div>
+   <div><label for="quality">Player quality</label><select id="quality"><option value="auto">Auto / source default</option><option value="1080">Prefer 1080p</option><option value="720">Prefer 720p</option><option value="480">Prefer 480p</option><option value="360">Prefer 360p</option></select></div>
+  </div>
+  <button id="openBtn" type="button">▶ &nbsp; Open in player</button>
+  <div id="status" class="status" role="status" aria-live="polite">Paste a link to get started.</div>
+  <div id="player" class="player"><div class="empty">Your video will appear here.</div></div>
+  <button id="downloadBtn" class="secondary" type="button" disabled>↓ &nbsp; Download video</button>
+  <div id="downloadStatus" class="status" role="status" aria-live="polite"></div>
+  <a id="sourceLink" class="linkbutton secondary" href="#" target="_blank" rel="noopener" hidden>Open original website</a>
+  <div class="notice"><strong>Important:</strong> No website can access every video on the internet. DRM, private/login-only videos, site embedding rules, and browser CORS restrictions can prevent playback or downloading. This page does not bypass those protections. YouTube plays through its official embedded player; it does not expose a downloadable video file here.</div>
+ </section>
+ <section class="card">
+  <div class="tag">What is supported?</div>
+  <h2>How it handles links</h2>
+  <p class="desc"><strong>Direct video files:</strong> plays in the built-in player; download is attempted if the host permits browser access.</p>
+  <p class="desc"><strong>Public HLS (.m3u8) and DASH (.mpd):</strong> tries browser-compatible playback. A playlist/stream is not automatically a single downloadable video file.</p>
+  <p class="desc"><strong>YouTube:</strong> plays in the official embedded player. For your own uploads, use <a href="https://studio.youtube.com/" target="_blank" rel="noopener" style="color:#b9ccff">YouTube Studio</a> → Content → video menu → Download, when available.</p>
+  <p class="desc"><strong>Other websites:</strong> attempts to open the page in an embedded frame. If the site blocks embedding, open the original site instead.</p>
+ </section>
+ <footer>Only download videos you own or have permission to save. Follow the source site's terms.</footer>
 </main>
 <script>
-const el=id=>document.getElementById(id);
-function validHttpUrl(value){try{const u=new URL(value.trim());return ['http:','https:'].includes(u.protocol)?u:null}catch{return null}}
-function youtubeId(value){
-  let u;try{u=new URL(value.trim())}catch{return null}
-  const host=u.hostname.toLowerCase().replace(/^www\./,'');
-  if(host==='youtu.be')return u.pathname.split('/').filter(Boolean)[0]||null;
-  if(!['youtube.com','m.youtube.com','music.youtube.com'].includes(host))return null;
-  if(u.pathname==='/watch')return u.searchParams.get('v');
-  const parts=u.pathname.split('/').filter(Boolean);
-  return ['embed','shorts','live'].includes(parts[0])?(parts[1]||null):null;
+const $=id=>document.getElementById(id);
+let current={kind:null,url:null,downloadable:false},hlsInstance=null,dashInstance=null;
+function httpUrl(s){try{const u=new URL(s.trim());return ['http:','https:'].includes(u.protocol)?u:null}catch{return null}}
+function getYoutubeId(s){let u;try{u=new URL(s)}catch{return null}const host=u.hostname.toLowerCase().replace(/^www\./,'');if(host==='youtu.be')return u.pathname.split('/').filter(Boolean)[0]||null;if(!['youtube.com','m.youtube.com','music.youtube.com'].includes(host))return null;if(u.pathname==='/watch')return u.searchParams.get('v');const p=u.pathname.split('/').filter(Boolean);return ['embed','shorts','live'].includes(p[0])?(p[1]||null):null}
+function resetPlayer(){if(hlsInstance){hlsInstance.destroy();hlsInstance=null}if(dashInstance){dashInstance.reset();dashInstance=null}$('player').replaceChildren();$('downloadBtn').disabled=true;$('downloadStatus').textContent='';$('sourceLink').hidden=true}
+function showStatus(message,type=''){const s=$('status');s.className='status'+(type?' '+type:'');s.textContent=message}
+function videoElement(){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';$('player').append(v);return v}
+function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error('Could not load the playback library.'));document.head.append(s)})}
+async function openVideo(){
+ const u=httpUrl($('videoUrl').value);resetPlayer();current={kind:null,url:null,downloadable:false};
+ if(!u){showStatus('Enter a valid http:// or https:// link.','bad');return}
+ const url=u.href,host=u.hostname.toLowerCase(),path=u.pathname.toLowerCase(),yt=getYoutubeId(url);
+ $('sourceLink').href=url;$('sourceLink').hidden=false;
+ if(yt&&/^[A-Za-z0-9_-]{11}$/.test(yt)){
+  const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(yt);f.title='YouTube video player';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;$('player').append(f);
+  current={kind:'youtube',url,downloadable:false};showStatus('Loaded in YouTube’s embedded player. Downloads are not available through this page.','good');return;
+ }
+ if(/\.m3u8($|\?)/i.test(url)||/\.m3u8$/i.test(path)){
+  const v=videoElement();current={kind:'hls',url,downloadable:false};
+  try{if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;showStatus('Opened as HLS using native browser playback. Stream downloading is not provided here.','good')}
+   else{await loadScript('https://cdn.jsdelivr.net/npm/hls.js@latest');if(window.Hls&&Hls.isSupported()){hlsInstance=new Hls();hlsInstance.loadSource(url);hlsInstance.attachMedia(v);showStatus('Loading public HLS stream. The host must allow browser access (CORS).','good')}else throw Error('This browser does not support HLS playback.')}
+  }catch(e){showStatus(e.message+' The host may also block cross-origin playback.','bad')}return;
+ }
+ if(/\.mpd($|\?)/i.test(url)||/\.mpd$/i.test(path)){
+  const v=videoElement();current={kind:'dash',url,downloadable:false};
+  try{await loadScript('https://cdn.dashjs.org/latest/modern/umd/dash.all.min.js');dashInstance=window.dashjs.MediaPlayer().create();dashInstance.initialize(v,url,false);showStatus('Loading public DASH stream. The host must allow browser access (CORS).','good')}catch(e){showStatus('Could not start DASH playback. The stream may be blocked or unsupported. '+e.message,'bad')}return;
+ }
+ if(/\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test(url)){
+  const v=videoElement();v.src=url;current={kind:'file',url,downloadable:true};$('downloadBtn').disabled=false;showStatus('Direct video link loaded. Press play; download will be attempted separately.','good');return;
+ }
+ // Generic page: try embedding. Many sites intentionally prohibit this.
+ const f=document.createElement('iframe');f.src=url;f.title='Embedded video webpage';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';$('player').append(f);
+ current={kind:'page',url,downloadable:false};showStatus('Trying to embed this webpage. If it stays blank or shows an error, the site blocks embedding; use Open original website.','good');
 }
-el('playBtn').addEventListener('click',()=>{
-  const id=youtubeId(el('ytUrl').value),status=el('ytStatus');
-  status.className='status';status.textContent='';
-  if(!id||! /^[A-Za-z0-9_-]{11}$/.test(id)){status.className='status bad';status.textContent='Enter a valid YouTube video link.';return}
-  const start=Math.max(0,parseInt(el('start').value,10)||0);
-  const frame=document.createElement('iframe');
-  frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?'+new URLSearchParams({playsinline:'1',rel:'0',start:String(start)});
-  frame.title='YouTube video player';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;
-  el('player').replaceChildren(frame);
-  status.textContent='Video loaded. Choose playback quality in the YouTube player settings.';
+$('openBtn').addEventListener('click',openVideo);$('videoUrl').addEventListener('keydown',e=>{if(e.key==='Enter')openVideo()});
+$('downloadBtn').addEventListener('click',async()=>{
+ const s=$('downloadStatus'),btn=$('downloadBtn');s.className='status';s.textContent='';
+ if(current.kind!=='file'||!current.downloadable){s.className='status bad';s.textContent='This source does not expose a direct downloadable video file through this page.';return}
+ btn.disabled=true;btn.textContent='Preparing download…';
+ try{
+  const r=await fetch(current.url,{mode:'cors'});if(!r.ok)throw Error('The host returned HTTP '+r.status+'.');
+  const blob=await r.blob();if(!blob.size)throw Error('The file was empty.');
+  const type=(r.headers.get('content-type')||blob.type||'').toLowerCase();if(type&&!type.startsWith('video/')&&!/\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test(current.url))throw Error('The link did not return a video file.');
+  let name=$('filename').value.trim().replace(/[^\w.-]+/g,'-');if(!name)name=decodeURIComponent(new URL(current.url).pathname.split('/').pop()||'video');if(!/\.[a-z0-9]{2,5}$/i.test(name))name+=type.includes('webm')?'.webm':type.includes('quicktime')?'.mov':'.mp4';
+  const objectUrl=URL.createObjectURL(blob),a=document.createElement('a');a.href=objectUrl;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),120000);s.className='status good';s.textContent='Download started. Check your browser downloads or Files app.';
+ }catch(e){s.className='status bad';s.textContent='The browser or video host blocked the download. '+e.message+' Try the original website’s own download option.'}
+ finally{btn.disabled=false;btn.textContent='↓  Download video'}
 });
-el('ytUrl').addEventListener('keydown',e=>{if(e.key==='Enter')el('playBtn').click()});
-
-el('downloadBtn').addEventListener('click',async()=>{
-  const btn=el('downloadBtn'),status=el('downloadStatus'),fallback=el('openFallback');
-  status.className='status';status.textContent='';fallback.hidden=true;fallback.removeAttribute('href');
-  const url=validHttpUrl(el('fileUrl').value);
-  if(!url){status.className='status bad';status.textContent='Enter a valid direct video-file URL starting with http:// or https://.';return}
-  if(/(^|\.)youtube\.com$/i.test(url.hostname)||/(^|\.)youtu\.be$/i.test(url.hostname)){
-    status.className='status bad';
-    status.textContent='That is a YouTube page link, not a direct video file. For your own upload, open YouTube Studio and use its Download option when available.';
-    return;
-  }
-  btn.disabled=true;btn.textContent='Preparing download…';status.textContent='Contacting the video host…';
-  try{
-    const response=await fetch(url.href,{mode:'cors'});
-    if(!response.ok)throw new Error('The host responded with HTTP '+response.status+'.');
-    const blob=await response.blob();
-    if(!blob.size)throw new Error('The returned file was empty.');
-    const type=(response.headers.get('content-type')||blob.type||'').toLowerCase();
-    if(type&&!type.startsWith('video/')&&!/\.mp4$|\.webm$|\.mov$|\.m4v$|\.ogv$/i.test(url.pathname)){
-      throw new Error('The link did not return a recognizable video file.');
-    }
-    const objectUrl=URL.createObjectURL(blob),a=document.createElement('a');
-    let name=el('filename').value.trim().replace(/[^\w.-]+/g,'-');
-    if(!name)name=decodeURIComponent(url.pathname.split('/').pop()||'video');
-    if(!/\.[a-z0-9]{2,5}$/i.test(name)){const ext=type.includes('webm')?'webm':type.includes('quicktime')?'mov':'mp4';name+='.'+ext}
-    a.href=objectUrl;a.download=name;document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(objectUrl),120000);
-    status.className='status good';status.textContent='Download started. Check your browser downloads or the Files app.';
-  }catch(err){
-    fallback.href=url.href;fallback.hidden=false;
-    status.className='status bad';status.textContent='The host blocked direct browser downloading or returned an unsupported response. '+err.message+' You can open the source and use its own download control.';
-  }finally{btn.disabled=false;btn.textContent='↓  Download video'}
-});
-el('fileUrl').addEventListener('keydown',e=>{if(e.key==='Enter')el('downloadBtn').click()});
 </script>
 </body>
 </html>
